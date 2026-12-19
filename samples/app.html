@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Calculator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: #3498db;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            background-color: #f8f9fa;
+            text-align: center;
+        }
+
+        #result {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        #status {
+            margin-top: 8px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .success {
+            color: #27ae60;
+        }
+
+        .warning {
+            color: #e67e22;
+        }
+
+        .error {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Attendance Calculator</h1>
+    
+    <div class="input-group">
+        <label for="attended">Classes Attended</label>
+        <input type="number" id="attended" placeholder="e.g. 15" min="0">
+    </div>
+
+    <div class="input-group">
+        <label for="total">Total Classes Held</label>
+        <input type="number" id="total" placeholder="e.g. 20" min="0">
+    </div>
+
+    <div class="input-group">
+        <label for="target">Target Attendance (%)</label>
+        <input type="number" id="target" placeholder="75" value="75" min="0" max="100">
+    </div>
+
+    <button id="calculate">Calculate</button>
+
+    <div class="result-box">
+        <div id="result">0%</div>
+        <div id="status">Enter your class details above</div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('calculate').addEventListener('click', calculateAttendance);
+
+    function calculateAttendance() {
+        const attendedInput = document.getElementById('attended').value.trim();
+        const totalInput = document.getElementById('total').value.trim();
+        const targetInput = document.getElementById('target').value.trim();
+
+        const resultEl = document.getElementById('result');
+        const statusEl = document.getElementById('status');
+
+        resultEl.className = '';
+        statusEl.className = '';
+
+        if (attendedInput === '' || totalInput === '') {
+            resultEl.textContent = '0%';
+            statusEl.textContent = 'Please enter both attended and total classes.';
+            statusEl.className = 'error';
+            return;
+        }
+
+        const attended = parseFloat(attendedInput);
+        const total = parseFloat(totalInput);
+        const target = targetInput !== '' ? parseFloat(targetInput) : 75;
+
+        if (isNaN(attended) || isNaN(total) || total <= 0 || attended < 0) {
+            resultEl.textContent = 'Error';
+            statusEl.textContent = 'Please enter valid numbers (total must be greater than 0).';
+            statusEl.className = 'error';
+            return;
+        }
+
+        if (attended > total) {
+            resultEl.textContent = 'Error';
+            statusEl.textContent = 'Attended classes cannot be greater than total classes.';
+            statusEl.className = 'error';
+            return;
+        }
+
+        const percentage = (attended / total) * 100;
+        const formattedPercentage = Math.round(percentage * 10) / 10;
+        
+        resultEl.textContent = formattedPercentage + '%';
+
+        if (isNaN(target) || target <= 0 || target > 100) {
+            statusEl.textContent = 'Invalid target percentage.';
+            statusEl.className = 'warning';
+            return;
+        }
+
+        if (percentage >= target) {
+            const maxAbsences = Math.floor((100 * attended - target * total) / target);
+            if (maxAbsences > 0) {
+                statusEl.textContent = `Great! You can skip ${maxAbsences} class${maxAbsences === 1 ? '' : 'es'} and stay above ${target}%.`;
+            } else {
+                statusEl.textContent = `You are on track! Don't miss the next class to stay above ${target}%.`;
+            }
+            statusEl.className = 'success';
+        } else {
+            const needed = Math.ceil((target * total - 100 * attended) / (100 - target));
+            statusEl.textContent = `You need to attend ${needed} more class${needed === 1 ? '' : 'es'} in a row to reach ${target}%.`;
+            statusEl.className = 'warning';
+        }
+    }
+</script>
+
+</body>
+</html>
