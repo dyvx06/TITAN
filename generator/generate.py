@@ -1,18 +1,16 @@
 """TITAN v0 - turn a typed idea into a single-file web app.
 
-Put this file in the generator/ folder of your repo.
-Run it with:  python generate.py
+Put this file (and llm.py) in the generator/ folder of your repo.
+Run it with:  python generator/generate.py
 """
-import os
 import re
+import sys
 import webbrowser
 from pathlib import Path
 
-from google import genai
-
-# If you get a "model not found" error, copy the current Flash model name
-# from the Google AI Studio quickstart and paste it here.
-MODEL = os.environ.get("TITAN_MODEL", "gemini-3.5-flash")
+# Lets "python generator/generate.py" find llm.py in the same folder.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from llm import ask  # noqa: E402
 
 SYSTEM_PROMPT = """You are TITAN's code generator.
 Create ONE self-contained HTML file (HTML + CSS + JavaScript together) for the app idea below.
@@ -41,14 +39,9 @@ def main() -> None:
         print("Please type an idea, for example: attendance calculator")
         return
 
-    client = genai.Client()  # reads GEMINI_API_KEY from your environment
     print("TITAN is generating your app...")
-    response = client.models.generate_content(
-        model=MODEL,
-        contents=SYSTEM_PROMPT + idea,
-    )
+    html = clean_reply(ask(SYSTEM_PROMPT + idea, role="generator"))
 
-    html = clean_reply(response.text)
     out_dir = Path(__file__).resolve().parent.parent / "samples"
     out_dir.mkdir(exist_ok=True)
     out_file = out_dir / "app.html"
