@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPA Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      text-align: center;
+      color: #1e293b;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 480px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background-color: #fff;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-add {
+      background-color: #e2e8f0;
+      color: #1e293b;
+    }
+    .btn-add:hover {
+      background-color: #cbd5e1;
+    }
+    .btn-calc {
+      background-color: #2563eb;
+      color: #ffffff;
+      flex: 1;
+    }
+    .btn-calc:hover {
+      background-color: #1d4ed8;
+    }
+    .btn-reset {
+      background-color: #f1f5f9;
+      color: #64748b;
+    }
+    .btn-reset:hover {
+      background-color: #e2e8f0;
+    }
+    .btn-delete {
+      background-color: #fee2e2;
+      color: #991b1b;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+    }
+    .btn-delete:hover {
+      background-color: #fca5a5;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+    }
+    th {
+      background-color: #f8fafc;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .result-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+    .result-title {
+      font-size: 0.85rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .gpa-score {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #2563eb;
+      margin-bottom: 8px;
+    }
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+    .error {
+      color: #dc2626;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>GPA Calculator</h1>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="course-name">Course Name</label>
+        <input type="text" id="course-name" placeholder="e.g. Math 101">
+      </div>
+      <div class="field">
+        <label for="grade">Grade</label>
+        <select id="grade">
+          <option value="4.0">A (4.0)</option>
+          <option value="3.7">A- (3.7)</option>
+          <option value="3.3">B+ (3.3)</option>
+          <option value="3.0">B (3.0)</option>
+          <option value="2.7">B- (2.7)</option>
+          <option value="2.3">C+ (2.3)</option>
+          <option value="2.0">C (2.0)</option>
+          <option value="1.7">C- (1.7)</option>
+          <option value="1.3">D+ (1.3)</option>
+          <option value="1.0">D (1.0)</option>
+          <option value="0.0">F (0.0)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="credits">Credits</label>
+        <input type="number" id="credits" min="0" max="20" step="0.5" value="3">
+      </div>
+    </div>
+
+    <div id="error" class="error">Please enter valid credits.</div>
+
+    <div class="actions">
+      <button type="button" id="add-course_x" class="btn-add">Add Course</button>
+      <button type="button" id="calculate" class="btn-calc">Calculate GPA</button>
+      <button type="button" id="reset" class="btn-reset">Reset</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th>Grade</th>
+          <th>Credits</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="courses-list">
+      </tbody>
+    </table>
+
+    <div class="result-box">
+      <div class="result-title">Cumulative GPA</div>
+      <div id="result" class="gpa-score">0.00</div>
+      <div class="stats">
+        <div>Total Credits: <strong id="total-credits">0</strong></div>
+        <div>Total Points: <strong id="total-points">0.00</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let courses = [];
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function addCourse() {
+      const nameInput = document.getElementById('course-name');
+      const gradeInput = document.getElementById('grade');
+      const creditsInput = document.getElementById('credits');
+      const errorEl = document.getElementById('error');
+
+      const credits = parseFloat(creditsInput.value);
+
+      if (isNaN(credits) || credits <= 0) {
+        errorEl.style.display = 'block';
+        return false;
+      }
+
+      errorEl.style.display = 'none';
+      const name = nameInput.value.trim() || `Course ${courses.length + 1}`;
+      const grade = parseFloat(gradeInput.value);
+
+      courses.push({ id: Date.now(), name, grade, credits });
+
+      nameInput.value = '';
+      creditsInput.value = '3';
+      
+      renderTable();
+      return true;
+    }
+
+    function removeCourse(id) {
+      courses = courses.filter(c => c.id !== id);
+      renderTable();
+      calculateGPA();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('courses-list');
+      tbody.innerHTML = '';
+
+      courses.forEach(c => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${escapeHtml(c.name)}</td>
+          <td>${c.grade.toFixed(1)}</td>
+          <td>${c.credits}</td>
+          <td><button type="button" class="btn-delete" onclick="removeCourse(${c.id})">Remove</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function calculateGPA() {
+      const creditsInput = document.getElementById('credits');
+      const creditsVal = parseFloat(creditsInput.value);
+
+      // Auto-add current inputs if user didn't explicitly click Add Course first
+      if (courses.length === 0 && !isNaN(creditsVal) && creditsVal > 0) {
+        addCourse();
+      }
+
+      let totalCredits = 0;
+      let totalPoints = 0;
+
+      courses.forEach(c => {
+        totalCredits += c.credits;
+        totalPoints += (c.grade * c.credits);
+      });
+
+      const gpa = totalCredits > 0 ? (totalPoints / totalCredits) : 0;
+
+      document.getElementById('result').innerText = gpa.toFixed(2);
+      document.getElementById('total-credits').innerText = totalCredits.toString();
+      document.getElementById('total-points').innerText = totalPoints.toFixed(2);
+    }
+
+    function resetCalculator() {
+      courses = [];
+      document.getElementById('course-name').value = '';
+      document.getElementById('grade').selectedIndex = 0;
+      document.getElementById('credits').value = '3';
+      document.getElementById('error').style.display = 'none';
+      document.getElementById('result').innerText = '0.00';
+      document.getElementById('total-credits').innerText = '0';
+      document.getElementById('total-points').innerText = '0.00';
+      renderTable();
+    }
+
+    document.getElementById('add-course').addEventListener('click', () => {
+      if (addCourse()) {
+        calculateGPA();
+      }
+    });
+
+    document.getElementById('calculate').addEventListener('click', calculateGPA);
+    document.getElementById('reset').addEventListener('click', resetCalculator);
+  </script>
+</body>
+</html>

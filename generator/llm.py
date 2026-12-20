@@ -37,7 +37,7 @@ def _gemini(prompt: str) -> str:
         # hidden retries so that TITAN's retry loop below stays in control.
         _client = genai.Client(
             http_options=types.HttpOptions(
-                timeout=30000,
+                timeout=90000,
                 retry_options=types.HttpRetryOptions(attempts=1),
             )
         )
@@ -55,11 +55,12 @@ def _gemini(prompt: str) -> str:
                 if not isinstance(err, errors.APIError):
                     # timeouts and network hiccups: treat like a busy server
                     code = 503
-                # 503 = overloaded, 429 = rate limit, 500 = server error, 404 = bad model name
+                # 503 = overloaded, 504 = Google timed out, 429 = rate limit,
+                # 500 = server error, 404 = bad model name
                 if code == 404:
                     print(f"[TITAN] Model {model} not found, trying the next one.")
                     break
-                if code not in (429, 500, 503):
+                if code not in (429, 500, 503, 504):
                     raise  # a real problem (bad key, bad request): don't hide it
                 print(
                     f"[TITAN] {model} busy (error {code}), "
