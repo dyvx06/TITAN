@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Attendance Calculator</h2>
+    <div class="form-group">
+        <label for="attended">Classes Attended:</label>
+        <input type="number" id="attended" min="0" placeholder="e.g. 18">
+    </div>
+    <div class="form-group">
+        <label for="total">Total Classes Held:</label>
+        <input type="number" id="total" min="0" placeholder="e.g. 20">
+    </div>
+    <button id="calculate" onclick="calculateAttendance()">Calculate</button>
+    <div id="result"></div>
+</div>
+
+<script>
+    function calculateAttendance() {
+        const attendedInput = document.getElementById('attended').value;
+        const totalInput = document.getElementById('total').value;
+        const resultElement = document.getElementById('result');
+
+        const attended = parseFloat(attendedInput);
+        const total = parseFloat(totalInput);
+
+        if (isNaN(attended) || isNaN(total)) {
+            resultElement.innerText = "Please enter valid numbers.";
+            return;
+        }
+
+        if (total <= 0) {
+            resultElement.innerText = "Total classes must be greater than zero.";
+            return;
+        }
+
+        if (attended < 0 || attended > total) {
+            resultElement.innerText = "Attended classes cannot be negative or exceed total.";
+            return;
+        }
+
+        const percentage = (attended / total);
+        resultElement.innerText = `Attendance: ${percentage.toFixed(2)}%`;
+    }
+</script>
+
+</body>
+</html>
