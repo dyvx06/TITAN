@@ -1,0 +1,22 @@
+01 attendance calculator -> KEPT (attempt 1)
+02 GPA calculator -> KEPT (attempt 1)
+03 marks percentage calculator -> KEPT (attempt 1)
+04 tip splitter -> KEPT (attempt 1)
+05 kilometre to metre converter -> KEPT (attempt 1)
+06 BMI calculator -> KEPT (attempt 1)
+07 days between two dates -> KEPT (attempt 1)
+08 discount calculator -> KEPT (attempt 2)
+09 EMI loan calculator -> KEPT (attempt 1)
+10 to-do list -> KEPT (attempt 1)
+11 expense tracker -> KEPT (attempt 1)
+12 simple interest calculator -> KEPT (attempt 2)
+13 Celsius to Fahrenheit converter -> KEPT (attempt 1)
+14 average marks calculator -> error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more info
+15 area calculator -> error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more info
+16 currency converter with a fixed rate of 1 USD = 80 INR -> KEPT (attempt 1)
+17 word counter -> KEPT (attempt 1)
+18 leap year checker -> error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more info
+19 password length checker -> error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more info
+20 counter app -> error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more info
+
+Kept 15 of 20 examples.
