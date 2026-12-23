@@ -1,0 +1,143 @@
+{
+  "app": "macros-tracker",
+  "idea": "macros  tracker",
+  "created": "23 Dec 2026, 13:32",
+  "file_kb": 2.7,
+  "verdict": "PASS",
+  "summary": {
+    "tests_total": 9,
+    "tests_passed": 9,
+    "tests_failed": 0,
+    "failures": 0,
+    "warnings": 0
+  },
+  "functional": [
+    {
+      "group": "generic",
+      "name": "Page loads",
+      "what": "The page opens and is not blank.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generic",
+      "name": "No errors on load",
+      "what": "The browser console shows no JavaScript errors after loading.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generic",
+      "name": "Has something to use",
+      "what": "The app has at least one button, input or link.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generic",
+      "name": "Clicking buttons does not crash",
+      "what": "Clicking every visible button causes no JavaScript errors.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Initial state",
+      "what": "Check that total calories defaults to 0 on initial page load.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Calculate standard meal",
+      "what": "Check total calories calculation for standard protein, carbs, and fat values.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Calculate single macro fat",
+      "what": "Check that total calories calculation works when entering fat only.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Calculate example values",
+      "what": "Check calculation using specific protein, carbs, and fat combination.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Recalculate after clearing inputs",
+      "what": "Check that clearing inputs and recalculating resets total calories to 0.",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "quality": [
+    {
+      "name": "Loads quickly",
+      "status": "pass",
+      "detail": "Loaded in 17 ms."
+    },
+    {
+      "name": "Page is not blank",
+      "status": "pass",
+      "detail": "86 characters of visible text."
+    },
+    {
+      "name": "No console errors",
+      "status": "pass",
+      "detail": "None."
+    },
+    {
+      "name": "No console warnings",
+      "status": "pass",
+      "detail": "None."
+    },
+    {
+      "name": "Has a page title",
+      "status": "pass",
+      "detail": "Macros Tracker"
+    },
+    {
+      "name": "Declares a language",
+      "status": "pass",
+      "detail": "en"
+    },
+    {
+      "name": "Element ids are unique",
+      "status": "pass",
+      "detail": "All ids are unique."
+    },
+    {
+      "name": "Inputs have labels",
+      "status": "pass",
+      "detail": "All 3 inputs have a label."
+    },
+    {
+      "name": "Buttons have text",
+      "status": "pass",
+      "detail": "All 1 buttons have text."
+    },
+    {
+      "name": "Works without internet",
+      "status": "pass",
+      "detail": "No network requests."
+    },
+    {
+      "name": "Fits a phone screen (375 px)",
+      "status": "pass",
+      "detail": "No sideways scrolling."
+    }
+  ],
+  "code": [
+    {
+      "name": "No risky patterns found",
+      "status": "pass",
+      "detail": "116 lines scanned."
+    }
+  ]
+}

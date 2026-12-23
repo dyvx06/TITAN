@@ -1,0 +1,143 @@
+{
+  "app": "gpa-calculator",
+  "idea": "gpa calculator",
+  "created": "23 Dec 2026, 13:32",
+  "file_kb": 8.8,
+  "verdict": "PASS WITH WARNINGS",
+  "summary": {
+    "tests_total": 9,
+    "tests_passed": 9,
+    "tests_failed": 0,
+    "failures": 0,
+    "warnings": 1
+  },
+  "functional": [
+    {
+      "group": "generic",
+      "name": "Page loads",
+      "what": "The page opens and is not blank.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generic",
+      "name": "No errors on load",
+      "what": "The browser console shows no JavaScript errors after loading.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generic",
+      "name": "Has something to use",
+      "what": "The app has at least one button, input or link.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generic",
+      "name": "Clicking buttons does not crash",
+      "what": "Clicking every visible button causes no JavaScript errors.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Calculate gpa multiple courses",
+      "what": "Check that adding multiple courses calculates total credits, total points, and GPA correctly.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Invalid credits shows error",
+      "what": "Verify that entering zero credits displays an error message and prevents adding the course.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Remove course recalculates",
+      "what": "Verify that removing a course updates the cumulative GPA and totals.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Reset calculator",
+      "what": "Verify that clicking reset clears all courses and resets statistics to default zero values.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Calculate button auto adds course",
+      "what": "Verify that clicking calculate auto-adds current form values if course list is empty.",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "quality": [
+    {
+      "name": "Loads quickly",
+      "status": "pass",
+      "detail": "Loaded in 28 ms."
+    },
+    {
+      "name": "Page is not blank",
+      "status": "pass",
+      "detail": "249 characters of visible text."
+    },
+    {
+      "name": "No console errors",
+      "status": "pass",
+      "detail": "None."
+    },
+    {
+      "name": "No console warnings",
+      "status": "pass",
+      "detail": "None."
+    },
+    {
+      "name": "Has a page title",
+      "status": "pass",
+      "detail": "GPA Calculator"
+    },
+    {
+      "name": "Declares a language",
+      "status": "pass",
+      "detail": "en"
+    },
+    {
+      "name": "Element ids are unique",
+      "status": "pass",
+      "detail": "All ids are unique."
+    },
+    {
+      "name": "Inputs have labels",
+      "status": "pass",
+      "detail": "All 3 inputs have a label."
+    },
+    {
+      "name": "Buttons have text",
+      "status": "pass",
+      "detail": "All 3 buttons have text."
+    },
+    {
+      "name": "Works without internet",
+      "status": "pass",
+      "detail": "No network requests."
+    },
+    {
+      "name": "Fits a phone screen (375 px)",
+      "status": "pass",
+      "detail": "No sideways scrolling."
+    }
+  ],
+  "code": [
+    {
+      "name": "Writes with innerHTML. Unsafe if the text comes from the user.",
+      "status": "warn",
+      "detail": "Line 272, 276"
+    }
+  ]
+}

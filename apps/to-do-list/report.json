@@ -1,0 +1,143 @@
+{
+  "app": "to-do-list",
+  "idea": "to-do list",
+  "created": "23 Dec 2026, 13:32",
+  "file_kb": 3.6,
+  "verdict": "PASS WITH WARNINGS",
+  "summary": {
+    "tests_total": 9,
+    "tests_passed": 9,
+    "tests_failed": 0,
+    "failures": 0,
+    "warnings": 1
+  },
+  "functional": [
+    {
+      "group": "generic",
+      "name": "Page loads",
+      "what": "The page opens and is not blank.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generic",
+      "name": "No errors on load",
+      "what": "The browser console shows no JavaScript errors after loading.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generic",
+      "name": "Has something to use",
+      "what": "The app has at least one button, input or link.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generic",
+      "name": "Clicking buttons does not crash",
+      "what": "Clicking every visible button causes no JavaScript errors.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Initial state",
+      "what": "Checks that the app starts with zero tasks and shows the correct initial message.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Add single task",
+      "what": "Checks that adding a task updates the task list and total task count.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Add multiple tasks with enter key",
+      "what": "Checks adding multiple tasks using the Enter key updates the count correctly.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Delete task",
+      "what": "Checks that deleting a task removes it from the list and decreases the count.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generated",
+      "name": "Empty task ignored",
+      "what": "Checks that submitting empty or whitespace-only input does not add a task.",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "quality": [
+    {
+      "name": "Loads quickly",
+      "status": "pass",
+      "detail": "Loaded in 18 ms."
+    },
+    {
+      "name": "Page is not blank",
+      "status": "pass",
+      "detail": "34 characters of visible text."
+    },
+    {
+      "name": "No console errors",
+      "status": "pass",
+      "detail": "None."
+    },
+    {
+      "name": "No console warnings",
+      "status": "pass",
+      "detail": "None."
+    },
+    {
+      "name": "Has a page title",
+      "status": "pass",
+      "detail": "To-Do List"
+    },
+    {
+      "name": "Declares a language",
+      "status": "pass",
+      "detail": "en"
+    },
+    {
+      "name": "Element ids are unique",
+      "status": "pass",
+      "detail": "All ids are unique."
+    },
+    {
+      "name": "Inputs have labels",
+      "status": "warn",
+      "detail": "No label for: taskInput"
+    },
+    {
+      "name": "Buttons have text",
+      "status": "pass",
+      "detail": "All 1 buttons have text."
+    },
+    {
+      "name": "Works without internet",
+      "status": "pass",
+      "detail": "No network requests."
+    },
+    {
+      "name": "Fits a phone screen (375 px)",
+      "status": "pass",
+      "detail": "No sideways scrolling."
+    }
+  ],
+  "code": [
+    {
+      "name": "No risky patterns found",
+      "status": "pass",
+      "detail": "147 lines scanned."
+    }
+  ]
+}

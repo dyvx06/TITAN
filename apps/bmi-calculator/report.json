@@ -1,0 +1,108 @@
+{
+  "app": "bmi-calculator",
+  "idea": "bmi calculator",
+  "created": "23 Dec 2026, 13:32",
+  "file_kb": 3.2,
+  "verdict": "PASS",
+  "summary": {
+    "tests_total": 4,
+    "tests_passed": 4,
+    "tests_failed": 0,
+    "failures": 0,
+    "warnings": 0
+  },
+  "functional": [
+    {
+      "group": "generic",
+      "name": "Page loads",
+      "what": "The page opens and is not blank.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generic",
+      "name": "No errors on load",
+      "what": "The browser console shows no JavaScript errors after loading.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generic",
+      "name": "Has something to use",
+      "what": "The app has at least one button, input or link.",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "group": "generic",
+      "name": "Clicking buttons does not crash",
+      "what": "Clicking every visible button causes no JavaScript errors.",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "quality": [
+    {
+      "name": "Loads quickly",
+      "status": "pass",
+      "detail": "Loaded in 16 ms."
+    },
+    {
+      "name": "Page is not blank",
+      "status": "pass",
+      "detail": "53 characters of visible text."
+    },
+    {
+      "name": "No console errors",
+      "status": "pass",
+      "detail": "None."
+    },
+    {
+      "name": "No console warnings",
+      "status": "pass",
+      "detail": "None."
+    },
+    {
+      "name": "Has a page title",
+      "status": "pass",
+      "detail": "BMI Calculator"
+    },
+    {
+      "name": "Declares a language",
+      "status": "pass",
+      "detail": "en"
+    },
+    {
+      "name": "Element ids are unique",
+      "status": "pass",
+      "detail": "All ids are unique."
+    },
+    {
+      "name": "Inputs have labels",
+      "status": "pass",
+      "detail": "All 2 inputs have a label."
+    },
+    {
+      "name": "Buttons have text",
+      "status": "pass",
+      "detail": "All 1 buttons have text."
+    },
+    {
+      "name": "Works without internet",
+      "status": "pass",
+      "detail": "No network requests."
+    },
+    {
+      "name": "Fits a phone screen (375 px)",
+      "status": "pass",
+      "detail": "No sideways scrolling."
+    }
+  ],
+  "code": [
+    {
+      "name": "No risky patterns found",
+      "status": "pass",
+      "detail": "114 lines scanned."
+    }
+  ]
+}

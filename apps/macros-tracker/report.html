@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITAN report: macros-tracker</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1d2330;--muted:#5d6678;--line:#e3e6ec;--pass:#12805c;--passbg:#e3f5ee;--warn:#9a6700;--warnbg:#fdf3d7;--fail:#c0392b;--failbg:#fde7e4}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2029;--text:#e8ebf2;--muted:#9aa4b8;--line:#2b3140;--pass:#4fd1a1;--passbg:#14342a;--warn:#f0c14b;--warnbg:#3a3010;--fail:#ff8a7a;--failbg:#40201c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{margin:0 0 4px;font-size:26px}h2{margin:34px 0 10px;font-size:18px}.sub{color:var(--muted);margin:0}
+.hero{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.verdict{font-size:20px;font-weight:700;padding:10px 18px;border-radius:999px}
+.verdict.pass,.b.pass{color:var(--pass);background:var(--passbg)}.verdict.warn,.b.warn{color:var(--warn);background:var(--warnbg)}.verdict.fail,.b.fail{color:var(--fail);background:var(--failbg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.card b{display:block;font-size:26px}.card span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tr:last-child td{border-bottom:0}.b{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.note{color:var(--muted);font-size:14px}code{background:var(--bg);padding:1px 5px;border-radius:4px}
+@media(max-width:640px){table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:8px 0}td{border:0;padding:3px 12px}}
+</style></head><body><div class="wrap">
+<div class="hero"><div><h1>Macros  tracker</h1>
+<p class="sub">Test report for <code>apps/macros-tracker/app.html</code> · 23 Dec 2026, 13:32 · 2.7 KB</p></div>
+<div class="verdict pass">PASS</div></div>
+<div class="cards">
+<div class="card"><b>9/9</b><span>functional tests passed</span></div>
+<div class="card"><b>0</b><span>failures</span></div>
+<div class="card"><b>0</b><span>warnings</span></div>
+<div class="card"><b>11</b><span>quality checks</span></div></div>
+<h2>Functional tests</h2>
+<table><thead><tr><th>Result</th><th>Test</th><th>What it checks</th><th>Details</th></tr></thead><tbody>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Page loads</td><td>The page opens and is not blank.</td><td></td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>No errors on load</td><td>The browser console shows no JavaScript errors after loading.</td><td></td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Has something to use</td><td>The app has at least one button, input or link.</td><td></td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Clicking buttons does not crash</td><td>Clicking every visible button causes no JavaScript errors.</td><td></td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Initial state</td><td>Check that total calories defaults to 0 on initial page load.</td><td></td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Calculate standard meal</td><td>Check total calories calculation for standard protein, carbs, and fat values.</td><td></td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Calculate single macro fat</td><td>Check that total calories calculation works when entering fat only.</td><td></td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Calculate example values</td><td>Check calculation using specific protein, carbs, and fat combination.</td><td></td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Recalculate after clearing inputs</td><td>Check that clearing inputs and recalculating resets total calories to 0.</td><td></td></tr></tbody></table>
+<h2>Quality checks</h2>
+<table><thead><tr><th>Result</th><th>Check</th><th>Details</th></tr></thead><tbody>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Loads quickly</td><td>Loaded in 17 ms.</td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Page is not blank</td><td>86 characters of visible text.</td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>No console errors</td><td>None.</td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>No console warnings</td><td>None.</td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Has a page title</td><td>Macros Tracker</td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Declares a language</td><td>en</td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Element ids are unique</td><td>All ids are unique.</td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Inputs have labels</td><td>All 3 inputs have a label.</td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Buttons have text</td><td>All 1 buttons have text.</td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Works without internet</td><td>No network requests.</td></tr>
+<tr><td><span class="b pass">✓ Pass</span></td><td>Fits a phone screen (375 px)</td><td>No sideways scrolling.</td></tr></tbody></table>
+<h2>Basic code scan</h2><p class="note">A quick pattern scan of the page's code. It is not a full security scanner.</p>
+<table><thead><tr><th>Result</th><th>Finding</th><th>Where</th></tr></thead><tbody>
+<tr><td><span class="b pass">✓ Pass</span></td><td>No risky patterns found</td><td>116 lines scanned.</td></tr></tbody></table>
+<p class="note" style="margin-top:28px">Generated by TITAN. This report only tests the app. It does not change it.</p>
+</div></body></html>
