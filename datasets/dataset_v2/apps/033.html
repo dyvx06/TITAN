@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Uppercase Converter</title>
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 600px;
+    margin: 20px;
+  }
+  input, button {
+    margin-top: 10px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div class="grid">
+  <div>
+    <label for="a">Input Text:</label>
+    <input type="text" id="a">
+    <button id="go">Convert</button>
+  </div>
+  <div>
+    <label>Result:</label>
+    <div id="out"></div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('go').addEventListener('click', function() {
+    var val = document.getElementById('a').value;
+    var out = document.getElementById('out');
+    if (!val || val.trim() === '') {
+      out.textContent = 'Please enter valid values';
+    } else {
+      out.textContent = val.toUpperCase();
+    }
+  });
+</script>
+
+</body>
+</html>
